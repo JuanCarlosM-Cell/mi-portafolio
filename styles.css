@@ -1,0 +1,232 @@
+:root {
+    --bg: #0a0a0c;
+    --bg-light: #121217;
+    --accent: #bc13fe; 
+    --text-main: #e2e2e2;
+    --text-dim: #94a3b8;
+    --nav-height: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* FIX: Partículas siempre al fondo */
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background-color: var(--bg);
+}
+
+/* NAVBAR */
+#navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: var(--nav-height);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    background: rgba(10, 10, 12, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.logo .bracket { color: var(--accent); }
+#navbar ul { display: flex; list-style: none; gap: 2rem; }
+#navbar a { text-decoration: none; color: var(--text-main); font-weight: 600; transition: 0.3s; }
+#navbar a:hover { color: var(--accent); }
+
+/* HERO */
+header {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.hero-content h1 { font-size: 4rem; margin: 10px 0; }
+.highlight { color: var(--accent); }
+.hero-content p { color: var(--text-dim); max-width: 600px; margin-bottom: 2rem; }
+
+.btn {
+    padding: 12px 30px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent);
+    margin-left: 1rem;
+}
+
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(188, 19, 254, 0.3); }
+
+/* SECCIONES */
+section { padding: 100px 10%; }
+.section-title { font-size: 2.5rem; margin-bottom: 3rem; border-left: 5px solid var(--accent); padding-left: 20px; }
+
+/* GALERÍA */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.work-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 400px;
+    background: var(--bg-light);
+}
+
+.work-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+
+.work-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(188, 19, 254, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.work-card:hover img { transform: scale(1.1); }
+.work-card:hover .work-overlay { opacity: 1; }
+
+/* SERVICIOS */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.service-item { background: var(--bg-light); padding: 40px; border-radius: 15px; text-align: center; transition: 0.3s; }
+.service-item:hover { transform: translateY(-10px); }
+.service-item i { font-size: 3rem; color: var(--accent); margin-bottom: 20px; }
+
+/* SOBRE MÍ */
+.about-wrapper { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+.skill-category { background: var(--bg-light); padding: 25px; border-radius: 10px; }
+.skill-category ul { list-style: none; margin-top: 15px; }
+.skill-category li { color: var(--accent); font-family: monospace; margin-bottom: 8px; }
+
+/* CONTACTO */
+.contact-container { background: var(--bg-light); padding: 50px; border-radius: 15px; text-align: center; }
+.contact-link { display: block; color: var(--text-main); text-decoration: none; margin: 15px 0; font-size: 1.2rem; }
+.contact-link i { color: var(--accent); margin-right: 10px; }
+
+footer { text-align: center; padding: 40px; color: var(--text-dim); font-size: 0.9rem; }
+
+/* ... (mantén tus variables y estilos de base arriba) ... */
+
+/* PORTFOLIO GRID - Configurado para 3 columnas */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Fuerza las 3 columnas */
+    gap: 25px;
+}
+
+.work-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 450px;
+    background: var(--bg-light);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto de rebote suave */
+    cursor: pointer;
+}
+
+.work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* ANIMACIÓN: Solo Zoom y Elevación */
+.work-card:hover {
+    transform: translateY(-10px); /* Sube un poco */
+    box-shadow: 0 15px 30px rgba(188, 19, 254, 0.2); /* Sombra violeta suave */
+}
+
+.work-card:hover img {
+    transform: scale(1.08); /* Zoom a la imagen */
+}
+
+/* Eliminamos el overlay de texto y color */
+.work-overlay {
+    display: none; 
+}
+
+/* Ajuste para celulares (que se vea 1 o 2 columnas si la pantalla es muy chica) */
+@media (max-width: 900px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ... (resto de tus estilos de servicios, contacto, etc) ... */
+
+/* PORTFOLIO GRID - 3 columnas que se adaptan al contenido */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    align-items: start; /* Alinea las imágenes al inicio */
+}
+
+.work-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: auto; /* Cambiado de 400px/450px a AUTO */
+    background: var(--bg-light);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.work-card img {
+    width: 100%;
+    height: auto; /* Permite que la imagen se vea completa */
+    display: block; /* Quita espacios en blanco extra */
+    transition: transform 0.5s ease;
+    object-fit: contain; /* Asegura que no se recorte nada */
+}
+
+/* ANIMACIÓN LIMPIA */
+.work-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(188, 19, 254, 0.15);
+}
+
+.work-card:hover img {
+    transform: scale(1.03); /* Un zoom más sutil para no perder los bordes */
+}
